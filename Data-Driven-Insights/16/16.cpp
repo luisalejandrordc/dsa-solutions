@@ -1,49 +1,10 @@
-#include <array>
+#include "../../include/singly_linked_list.h"
+#include "../../include/utils.h"
 #include <iostream>
-#include <unordered_map>
 #include <unordered_set>
 #include <vector>
 
 using namespace std;
-
-struct ListNode {
-  int val;
-  ListNode *next;
-  ListNode() : val(0), next(nullptr) {}
-  ListNode(int x) : val(x), next(nullptr) {}
-  ListNode(int x, ListNode *next) : val(x), next(next) {}
-};
-
-ListNode *arrayToLinkedList(vector<int> &nums) {
-  ListNode *dummy = new ListNode();
-  ListNode *curr = dummy;
-  for (int &n : nums) {
-    curr->next = new ListNode(n);
-    curr = curr->next;
-  }
-  curr->next = dummy->next; // Create a cycle
-  return dummy->next;
-}
-
-void printLinkedList(ListNode *head) {
-  cout << "[";
-  ListNode *curr = head;
-  while (curr != nullptr) {
-    cout << curr->val;
-    curr = curr->next;
-    if (curr != nullptr)
-      cout << "\t";
-  }
-  cout << "]" << endl;
-}
-
-void printAddresses(unordered_set<ListNode *> nodes) {
-  cout << "[\t";
-  for (ListNode *node : nodes) {
-    cout << node << "\t";
-  }
-  cout << "]" << endl;
-}
 
 bool hasCycle(ListNode *head) {
   unordered_set<ListNode *> nodes;
@@ -52,17 +13,26 @@ bool hasCycle(ListNode *head) {
     if (nodes.count(curr))
       return true;
     nodes.insert(curr);
-    printAddresses(nodes);
+    print(nodes);
     curr = curr->next;
   }
   return false;
 }
 
 int main() {
-  cout << "It's Showtime Folks!" << endl;
-  vector<int> nums = {1, 2, 3, 4, 5};
-  ListNode *head = arrayToLinkedList(nums);
-  // printLinkedList(head);
+  printTitle("Linked List Cycle");
+
+  // create a linked list with a cycle pointing to its second node
+  vector<int> nums = {1, 2, 3, 4};
+  ListNode *dummy = new ListNode();
+  ListNode *curr = dummy;
+  for (int x : nums) {
+    curr->next = new ListNode(x);
+    curr = curr->next;
+  }
+  ListNode *head = dummy->next;
+  curr->next = head->next;
+
   if (hasCycle(head))
     cout << "The Linked List has a Cycle" << endl;
   else
